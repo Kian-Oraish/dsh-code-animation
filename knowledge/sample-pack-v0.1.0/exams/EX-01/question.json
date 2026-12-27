@@ -1,0 +1,26 @@
+{
+  "exam_id": "EX-01",
+  "pattern_id": "P-light-sweep-guide",
+  "shot_spec": {
+    "film_id": "sample_pulse_2026",
+    "shot_no": 2,
+    "duration": 2.2,
+    "shot_category": "hero",
+    "shot_size": "close",
+    "camera_move": ["push_in", "orbit_cw"],
+    "composition": "rule_of_thirds_right",
+    "text_treatment": "in_space_3d",
+    "light": ["key_rim_fill", "sweep"],
+    "palette": ["#0B0C0E", "#3A3F47", "#67E8F9"],
+    "emotion": "awe",
+    "energy": 8,
+    "purpose": "以三维金属扫光呈现精密空间纵深并指引视线落到下一镜触发区"
+  },
+  "constraints": [
+    "Three.js",
+    "时长 2.2s",
+    "1920×1080 / 30fps",
+    "禁止线性匀速运动",
+    "glow 发光体 ≤ 2"
+  ]
+}

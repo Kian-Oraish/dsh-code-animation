@@ -1,0 +1,22 @@
+[
+  {
+    "id": "P-light-sweep-guide",
+    "name": "环绕推近加动态扫光视线引导",
+    "shot_category": "hero",
+    "emotion": ["awe", "release"],
+    "energy_range": [5, 9],
+    "tags": ["threejs", "orbit", "push_in", "sweep", "match_cut"],
+    "status": "verified",
+    "file": "patterns/P-light-sweep-guide.md"
+  },
+  {
+    "id": "P-fg-glass-pass",
+    "name": "前景虚化玻璃横移掠过纵深强化",
+    "shot_category": "b_roll",
+    "emotion": ["curious", "build_up", "tension"],
+    "energy_range": [3, 8],
+    "tags": ["depth", "foreground", "bokeh", "wipe"],
+    "status": "candidate",
+    "file": "patterns/P-fg-glass-pass.md"
+  }
+]

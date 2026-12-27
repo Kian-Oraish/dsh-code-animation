@@ -1,0 +1,104 @@
+{
+  "shot_size": {
+    "extreme_wide": { "definition": "大远景，完整呈现空间全局结构", "criterion": "主体占画面高度 < 20%" },
+    "wide": { "definition": "全景，展示主体与周边空间层次", "criterion": "主体占画面高度 20%–40%" },
+    "full": { "definition": "全貌景，完整展现单一设备或核心面板", "criterion": "主体占画面高度 40%–65%" },
+    "medium": { "definition": "中景，突出主要交互区域", "criterion": "主体占画面高度 50%–75%" },
+    "close": { "definition": "特写，聚焦关键细节或按钮", "criterion": "关键零件占画面高度 ≥ 65%" },
+    "extreme_close": { "definition": "大特写，仅保留局部高光或纹理", "criterion": "局部元素溢出画框边缘" },
+    "macro": { "definition": "微距景别，贴近像素/金属/光线材质", "criterion": "焦距紧贴表面且背景强虚化" }
+  },
+  "camera_move": {
+    "static": { "definition": "机位与焦距完全静止，用于有意停顿", "criterion": "相邻帧光流均值为 0（全片 ≤ 3 镜）" },
+    "push_in": { "definition": "相机沿视线方向移向主体，背景同步产生视差", "criterion": "区别于 zoom：前后景位移差明显" },
+    "pull_out": { "definition": "相机沿视线反方向后撤揭示全局空间", "criterion": "FOV 稳定而前景占比递减且有视差" },
+    "pan_left": { "definition": "相机水平向左摇摄", "criterion": "水平旋转角速度平稳无上下漂移" },
+    "pan_right": { "definition": "相机水平向右摇摄", "criterion": "水平旋转角速度平稳" },
+    "tilt_up": { "definition": "相机向上仰摇", "criterion": "垂直仰角递增" },
+    "tilt_down": { "definition": "相机向下俯摇", "criterion": "垂直俯角递增" },
+    "orbit_cw": { "definition": "相机围绕目标点顺时针环绕", "criterion": "相机与目标距恒定或同步推拉且方位角顺时针增加" },
+    "orbit_ccw": { "definition": "相机围绕目标点逆时针环绕", "criterion": "方位角逆时针增加" },
+    "crane_up": { "definition": "相机垂直升降上升", "criterion": "Y 轴位置上升且产生俯视差" },
+    "crane_down": { "definition": "相机垂直升降下降", "criterion": "Y 轴位置下降" },
+    "dolly_track": { "definition": "相机沿水平轨道平移横移", "criterion": "X 轴同步平移，前后景反方向错动" },
+    "follow": { "definition": "相机跟随运动主角（光标/信号/窗口）移动", "criterion": "主角屏幕坐标变化 < 10%，背景高速流动" },
+    "fly_through": { "definition": "相机穿越前景物体或文字空隙进入下一层", "criterion": "前景 Z 坐标越过近裁剪面完成切换" },
+    "handheld": { "definition": "低幅度高频拟真呼吸感微抖", "criterion": "正弦+柏林噪声偏移 ≤ 0.5% 画幅" },
+    "whip": { "definition": "极高速甩镜连接硬切或动感模糊过渡", "criterion": "角速度峰值 ≥ 180°/s" },
+    "zoom": { "definition": "仅改焦距/FOV 放大，无真实视差", "criterion": "前后景角比例同倍缩放，无视差" },
+    "oner": { "definition": "单镜头连续不切断长运镜串起多幕", "criterion": "持续时间 ≥ 6s 且无剪辑硬切" }
+  },
+  "composition": {
+    "center": { "definition": "核心视觉中心位于画幅正中", "criterion": "重心落在 (0.45–0.55, 0.45–0.55)" },
+    "rule_of_thirds_left": { "definition": "主体压左三分线留右负空间", "criterion": "重心 X ∈ [0.28, 0.38]" },
+    "rule_of_thirds_right": { "definition": "主体压右三分线留左负空间", "criterion": "重心 X ∈ [0.62, 0.72]" },
+    "diagonal": { "definition": "主体沿画面对角线斜向展开形成透视张力", "criterion": "主轴与水平夹角 20°–55°" },
+    "symmetric": { "definition": "左右/中心高度对称，增强仪式与品牌落版", "criterion": "左右像素能量偏差 < 12%" },
+    "negative_space": { "definition": "大片暗部留白托举单个高对比焦点的克制构图", "criterion": "空置暗区占画幅 ≥ 55%" },
+    "frame_in_frame": { "definition": "用前景框或玻璃边框套住中景主体", "criterion": "前景遮挡环绕四边或两侧" }
+  },
+  "transition": {
+    "hard_cut": { "definition": "帧对帧直接切换", "criterion": "转场时长 0 帧" },
+    "cut_on_action": { "definition": "在主体运动峰值瞬间硬切至下一视角", "criterion": "切点落在速度峰值 ±2 帧" },
+    "match_cut": { "definition": "前镜扫光/元素屏幕位置与下一镜主体重合切镜", "criterion": "跨镜重心差 ≤ 0.08" },
+    "whip_pan": { "definition": "甩镜高速动态模糊中衔接下一镜头", "criterion": "甩镜末 4 帧衔接入场 4 帧" },
+    "fly_through": { "definition": "穿镜过洞进入新空间", "criterion": "相机穿过前镜主体轮廓内部" },
+    "mask_wipe": { "definition": "前景掠过或几何遮罩拭除前画面", "criterion": "遮挡物完整扫过水平或垂直轴" },
+    "morph": { "definition": "前一几何体变形重排为下一界面结构", "criterion": "元素锚点连续插值无闪断" },
+    "light_flash": { "definition": "短促高光泛光闪切", "criterion": "亮度峰值持续 ≤ 0.15s" },
+    "dip_to_black": { "definition": "压暗进黑再亮起", "criterion": "低谷持续 ≥ 0.2s 且仅用于幕间喘息" },
+    "cross_dissolve": { "definition": "柔和交叉叠化", "criterion": "叠化窗口 0.25–0.6s" },
+    "follow_out_in": { "definition": "物体出画方向与下一物体入画方向保持同向接力", "criterion": "前后运动矢量夹角 ≤ 25°" }
+  },
+  "shot_category": {
+    "hero": { "definition": "招牌高光镜头：开场钩子、高潮、一镜到底或复杂 3D 穿镜", "criterion": "由 Hero 组制作" },
+    "a_roll": { "definition": "主叙事镜头：产品界面、代码命令与核心逻辑演示", "criterion": "由 A-roll 组制作" },
+    "b_roll": { "definition": "氛围与隐喻空镜：微距材质、光线脉冲、拓扑粒子", "criterion": "由 B-roll 组制作" },
+    "title_card": { "definition": "独立文字与空间字卡镜头：全屏字卡或三维文字遮挡", "criterion": "由字卡组制作" },
+    "transition_bridge": { "definition": "专做片段间物理/视觉穿插桥接的短过渡镜头", "criterion": "由转场组制作（可选）" }
+  },
+  "layer_role": {
+    "hero": { "definition": "当前帧唯一视觉主角", "criterion": "同一时刻最多 1 个" },
+    "secondary": { "definition": "触发或辅助主角的次级焦点", "criterion": "最多 1 个且与主角启动错开 ≥ 0.15s" },
+    "supporting": { "definition": "承托空间结构的辅助面板或参考线", "criterion": "对比度低于主体" },
+    "decoration": { "definition": "微弱装饰 HUD/刻度小字", "criterion": "透明度 ≤ 0.25 且字号 ≤ 11px" },
+    "foreground_pass": { "definition": "贴近镜头快速掠过的虚化前景层", "criterion": "z 深度最近且高速掠过并带景深模糊" },
+    "background": { "definition": "远景纵深网格、大气光斑或底色渐变", "criterion": "z 深度最远且不抢视觉重心" }
+  },
+  "motion_easing": {
+    "linear": { "definition": "匀速线性插值", "criterion": "视觉运镜与 UI 入场禁止单独使用" },
+    "ease_out": { "definition": "快进慢停", "criterion": "cubic-bezier(0.22, 1, 0.36, 1)" },
+    "ease_in_out": { "definition": "慢起–快中–慢停", "criterion": "cubic-bezier(0.65, 0, 0.35, 1)" },
+    "expo_out": { "definition": "爆发式快起加超长拖尾刹车", "criterion": "cubic-bezier(0.16, 1, 0.3, 1)" },
+    "spring_overshoot": { "definition": "结尾 3%–5% 物理过冲回弹停稳", "criterion": "峰值超出目标值 3%–5% 后回落" },
+    "anticipation": { "definition": "反向预备蓄力后再正向发射", "criterion": "先反向位移 5%–10% 再正向加速" }
+  },
+  "text_treatment": {
+    "full_screen_card": { "definition": "独立全屏字卡，不与示意图同框", "criterion": "主标题 ≥ 60% 视觉焦点权重" },
+    "in_space_3d": { "definition": "作为真实三维空间物体随相机透视变化", "criterion": "停稳时与相机夹角 ≤ 15°" },
+    "occluded": { "definition": "空间文字可被前景或中景物体遮挡", "criterion": "存在前后深度前后关系交叠" },
+    "kinetic_per_char": { "definition": "按字符错峰入场，总半透明过程 ≤ 0.2s", "criterion": "字符间错开 ≤ 0.04s" },
+    "kinetic_per_word": { "definition": "按词错峰入场", "criterion": "词间错开 0.06–0.12s" },
+    "caption_small": { "definition": "极小标注小字", "criterion": "透明度 ≤ 0.25 且字号 ≤ 11px" },
+    "none": { "definition": "无可读文字", "criterion": "纯视觉或纹理" }
+  },
+  "emotion": {
+    "calm": { "definition": "克制沉静、低能量呼吸感", "criterion": "能量值 1–3" },
+    "curious": { "definition": "悬念引入、局部微距诱发好奇", "criterion": "能量值 3–5" },
+    "tension": { "definition": "收缩紧绷、静默蓄势", "criterion": "高潮前停顿或节奏加速" },
+    "build_up": { "definition": "能量逐拍爬升", "criterion": "连续切点缩短时长" },
+    "release": { "definition": "高潮瞬间舒张释放", "criterion": "峰值亮起后切入长镜" },
+    "awe": { "definition": "精密质感、大空间景深带来的震撼感", "criterion": "三层以上物理光照纵深" },
+    "confident": { "definition": "干脆利落收束落版", "criterion": "停稳过冲 ≤ 4%" },
+    "playful": { "definition": "轻快灵动弹性互动", "criterion": "spring_overshoot 偏高" }
+  },
+  "light": {
+    "key_rim_fill": { "definition": "标准三点布光（主光+轮廓光+微弱补光）", "criterion": "禁止纯环境光平铺" },
+    "top_strip": { "definition": "顶部条形面积光反射边缘", "criterion": "高光集中于顶部斜面" },
+    "volumetric": { "definition": "带轻薄空间衰减的体积光感", "criterion": "前景覆盖不超 30%" },
+    "glow_only": { "definition": "暗场自发光（严控不超过 2 个发光体）", "criterion": "发光体计数 ≤ 2" },
+    "backlit": { "definition": "强逆光勾勒暗轮廓", "criterion": "轮廓边缘对比突出" },
+    "sweep": { "definition": "随镜头或光束运动的动态扫光", "criterion": "光斑位置随 t 单调推进" },
+    "practical": { "definition": "屏幕 UI 本身发出的实用光源", "criterion": "照亮周边边框" }
+  }
+}

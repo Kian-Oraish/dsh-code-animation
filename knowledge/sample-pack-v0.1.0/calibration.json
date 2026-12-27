@@ -1,0 +1,33 @@
+{
+  "sample_films": 1,
+  "provisional": true,
+  "shot_duration_s": {
+    "all": { "p25": 1.3, "median": 1.8, "p75": 2.4 },
+    "hero": { "median": 2.4 },
+    "a_roll": { "median": 1.9 },
+    "b_roll": { "median": 1.5 },
+    "title_card": { "median": 1.6 }
+  },
+  "cuts_on_beat_ratio": { "median": 0.80 },
+  "same_shot_size_consecutive_ratio": { "max": 0.15 },
+  "transition_mix": {
+    "hard_cut": 0.50,
+    "cut_on_action": 0.20,
+    "match_cut": 0.15,
+    "mask_wipe": 0.10,
+    "other": 0.05
+  },
+  "camera_static_ratio": { "max": 0.12 },
+  "easing_mix": {
+    "expo_out": 0.45,
+    "spring_overshoot": 0.25,
+    "ease_in_out": 0.25,
+    "linear": 0.05
+  },
+  "luma": {
+    "mean_p50": 0.16,
+    "near_black_ratio_p75": 0.30
+  },
+  "text_on_screen_ratio": { "median": 0.32 },
+  "max_glow_sources": { "p90": 2 }
+}

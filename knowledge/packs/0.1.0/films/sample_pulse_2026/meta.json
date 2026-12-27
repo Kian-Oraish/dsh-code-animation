@@ -1,0 +1,32 @@
+{
+  "film_id": "sample_pulse_2026",
+  "title": "Pulse CLI Launch Sample",
+  "duration_s": 8.0,
+  "structure": [
+    { "act": 1, "t_range": [0.0, 2.0], "role": "开场微距钩子与前景掠过" },
+    { "act": 2, "t_range": [2.0, 4.2], "role": "主体材质环绕推近与扫光引导" },
+    { "act": 3, "t_range": [4.2, 6.2], "role": "界面并行节点呼吸展现" },
+    { "act": 4, "t_range": [6.2, 8.0], "role": "全屏品牌落版" }
+  ],
+  "energy_curve": [
+    { "shot_no": 1, "energy": 5 },
+    { "shot_no": 2, "energy": 8 },
+    { "shot_no": 3, "energy": 6 },
+    { "shot_no": 4, "energy": 4 }
+  ],
+  "shot_duration_stats": { "count": 4, "min": 1.8, "max": 2.2, "mean": 2.0 },
+  "transition_distribution": { "mask_wipe": 1, "match_cut": 1, "cut_on_action": 1, "hard_cut": 1 },
+  "shot_size_distribution": { "macro": 1, "close": 1, "medium": 1, "full": 1 },
+  "palette_script": {
+    "primary_dark": "#0B0C0E",
+    "surface": "#181C24",
+    "accent": "#67E8F9",
+    "text": "#F8FAFC"
+  },
+  "text_strategy": "全片仅 1 处独立全屏落版字卡与 1 处 3D 空间命令行，严禁标题与示意图同框",
+  "top_learnings": [
+    "shot1 用前景 14% 窄玻璃掠过拉开三层景深，同时完成 mask_wipe 转场",
+    "shot2 扫光落点对齐 shot3 节点高亮区完成 match_cut（误差 < 0.05 画幅）",
+    "shot2 采用 expo_out 加 3% 过冲使金属质感与空间位移兼得"
+  ]
+}

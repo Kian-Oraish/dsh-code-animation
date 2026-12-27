@@ -1,0 +1,203 @@
+{
+  "packVersion": "0.1.0",
+  "provisional": true,
+  "sampleFilms": 1,
+  "thresholds": {
+    "shotDurationRange": [
+      1.5,
+      2.5
+    ],
+    "cameraStaticMaxRatio": 0.12,
+    "cameraStaticMaxCount": 3,
+    "sameShotSizeConsecutiveMaxRatio": 0.15,
+    "cutsOnBeatMinRatio": 0.8,
+    "lumaBaselineMinRatio": 0.85,
+    "lumaMeanFloor": 0.15,
+    "nearBlackMaxRatio": 0.35,
+    "titleContrastMin": 7,
+    "subtitleContrastMin": 4.5,
+    "maxGlowSources": 2,
+    "overlapMax": 0,
+    "determinismDiffMax": 0
+  },
+  "referenceThresholds": {
+    "shotDurationRange": [
+      1.3,
+      2.4
+    ],
+    "cameraStaticMaxRatio": 0.12,
+    "sameShotSizeConsecutiveMaxRatio": 0.15,
+    "cutsOnBeatMinRatio": 0.8,
+    "lumaMeanFloor": 0.16,
+    "nearBlackMaxRatio": 0.3,
+    "maxGlowSources": 2
+  },
+  "vocab": {
+    "shot_size": [
+      "extreme_wide",
+      "wide",
+      "full",
+      "medium",
+      "close",
+      "extreme_close",
+      "macro"
+    ],
+    "camera_move": [
+      "static",
+      "push_in",
+      "pull_out",
+      "pan_left",
+      "pan_right",
+      "tilt_up",
+      "tilt_down",
+      "orbit_cw",
+      "orbit_ccw",
+      "crane_up",
+      "crane_down",
+      "dolly_track",
+      "follow",
+      "fly_through",
+      "handheld",
+      "whip",
+      "zoom",
+      "oner"
+    ],
+    "composition": [
+      "center",
+      "rule_of_thirds_left",
+      "rule_of_thirds_right",
+      "diagonal",
+      "symmetric",
+      "negative_space",
+      "frame_in_frame"
+    ],
+    "transition": [
+      "hard_cut",
+      "cut_on_action",
+      "match_cut",
+      "whip_pan",
+      "fly_through",
+      "mask_wipe",
+      "morph",
+      "light_flash",
+      "dip_to_black",
+      "cross_dissolve",
+      "follow_out_in"
+    ],
+    "shot_category": [
+      "hero",
+      "a_roll",
+      "b_roll",
+      "title_card",
+      "transition_bridge"
+    ],
+    "layer_role": [
+      "hero",
+      "secondary",
+      "supporting",
+      "decoration",
+      "foreground_pass",
+      "background"
+    ],
+    "motion_easing": [
+      "linear",
+      "ease_out",
+      "ease_in_out",
+      "expo_out",
+      "spring_overshoot",
+      "anticipation"
+    ],
+    "text_treatment": [
+      "full_screen_card",
+      "in_space_3d",
+      "occluded",
+      "kinetic_per_char",
+      "kinetic_per_word",
+      "caption_small",
+      "none"
+    ],
+    "emotion": [
+      "calm",
+      "curious",
+      "tension",
+      "build_up",
+      "release",
+      "awe",
+      "confident",
+      "playful"
+    ],
+    "light": [
+      "key_rim_fill",
+      "top_strip",
+      "volumetric",
+      "glow_only",
+      "backlit",
+      "sweep",
+      "practical"
+    ]
+  },
+  "films": [
+    {
+      "filmId": "sample_pulse_2026",
+      "learnings": [
+        "shot1 用前景 14% 窄玻璃掠过拉开三层景深，同时完成 mask_wipe 转场",
+        "shot2 扫光落点对齐 shot3 节点高亮区完成 match_cut（误差 < 0.05 画幅）",
+        "shot2 采用 expo_out 加 3% 过冲使金属质感与空间位移兼得"
+      ],
+      "shotCount": 4
+    }
+  ],
+  "patterns": [
+    {
+      "id": "P-fg-glass-pass",
+      "name": "前景虚化玻璃横移掠过纵深强化",
+      "shot_category": "b_roll",
+      "emotion": [
+        "curious",
+        "build_up",
+        "tension"
+      ],
+      "energy_range": [
+        3,
+        8
+      ],
+      "status": "candidate",
+      "whenToUse": "- 镜头需要强化三维纵深（前/中/背三层）或借前景扫过触发 mask_wipe / follow_out_in 转场。",
+      "acceptance": "- tools/guard.mjs 通过：前景半透明遮盖面积 < 30%、可清晰分辨前/中/背 3 个深度层。\n- 前景启动与主元素错开 ≥ 0.15s，且元素重叠检测 overlap === 0。",
+      "codeRecipe": "```js\nconst passT = clamp((localT - 0.15) / 0.45, 0, 1);\nconst eased = 1 - Math.pow(1 - passT, 3);\nfgGlass.x = lerp(-0.35, 1.35, eased); // 从左快速掠向右外\nfgGlass.opacity = 0.24;               // 面积占画幅 14%，严禁 > 30%\n```",
+      "antiExample": "- 前景层占满整屏 60% 面积，变成大面积半透明雾层拉低主标题对比度（违反 < 30% 与对比度 ≥ 7:1 底线）。"
+    },
+    {
+      "id": "P-light-sweep-guide",
+      "name": "环绕推近加动态扫光视线引导",
+      "shot_category": "hero",
+      "emotion": [
+        "awe",
+        "release"
+      ],
+      "energy_range": [
+        5,
+        9
+      ],
+      "status": "verified",
+      "whenToUse": "- 需要在 1.5–2.6s 内展示核心模块或产品界面的三维质感与高潮亮度峰值。\n- 需要用光斑运动做 match_cut 视线引导进入下一片段。",
+      "acceptance": "- camera_move 包含 push_in 与 orbit_cw，且相邻帧位置单调变化非线性（motion_curve_corr ≥ 0.80）。\n- 全帧平均亮度 ≥ baseline 的 85% 且近黑像素比例 ≤ 0.35（tools/guard.mjs 通过）。\n- 扫光高潮与镜头停顿落在 beats 指定时间 ±0.10s 内；发光体总数 ≤ 2。",
+      "codeRecipe": "```js\n// 从 P-light-sweep-guide 推荐值起步，t ∈ [0, 1]\nfunction easeExpoOvershoot(t, overshoot = 0.03) {\n  const base = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);\n  return base + Math.sin(t * Math.PI) * overshoot * t;\n}\n// camera orbit_cw + push_in:\nconst p = easeExpoOvershoot(localT / duration, 0.03);\ncamera.fov = 35;\ncamera.position.set(\n  lerp(1.25, 0.35, p),\n  lerp(0.22, 0.14, p),\n  lerp(3.2, 2.55, p)\n);\nlightSweepPos.x = lerp(-1.2, 0.72, p); // 扫光落点对齐下镜焦点\n```",
+      "antiExample": "- 只改 `camera.fov` 缩放（zoom）而不移动相机坐标，导致前中背景没有视差，观感退化为平面放大。\n- 扫光停在画面边缘外或与下一镜核心元素错开 > 0.12 画幅宽度，导致 match_cut 失效。"
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-001",
+      "patternId": "P-light-sweep-guide",
+      "notes": "# ex-001 说明（来源：sample_pulse_2026#shot2）\n- 关联卡片：`P-light-sweep-guide`\n- 重点技巧：主光源扫光延迟 0.15s 启动，与镜头停稳同步停在 `x = 0.72`，对接下一镜重心位置，实现顺滑 `match_cut`。\n",
+      "code": "// 示例 ex-001：P-light-sweep-guide（环绕推近 + 扫光引导 + 3% 过冲）\nexport function updateLightSweepShot(localT, duration, state) {\n  const u = Math.max(0, Math.min(1, localT / Math.max(0.001, duration)));\n  const expo = u === 1 ? 1 : 1 - Math.pow(2, -10 * u);\n  const p = expo + Math.sin(u * Math.PI) * 0.03 * u;\n  state.camera.fov = 35;\n  state.camera.pos = [\n    1.25 + (0.35 - 1.25) * p,\n    0.22 + (0.14 - 0.22) * p,\n    3.2 + (2.55 - 3.2) * p,\n  ];\n  state.lightSweep.x = -1.2 + (0.72 + 1.2) * p;\n  return state;\n}\n"
+    }
+  ],
+  "patches": {
+    "pending": 1,
+    "approved": 0,
+    "rejected": 0,
+    "applied": 0
+  }
+}

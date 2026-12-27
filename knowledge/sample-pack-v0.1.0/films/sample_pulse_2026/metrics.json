@@ -1,0 +1,9 @@
+{
+  "film_id": "sample_pulse_2026",
+  "luma_mean": 0.17,
+  "near_black_ratio": 0.29,
+  "same_shot_size_consecutive_ratio": 0.0,
+  "camera_static_ratio": 0.0,
+  "cuts_on_beat_ratio": 0.85,
+  "max_glow_sources": 2
+}

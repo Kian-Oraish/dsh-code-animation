@@ -1,0 +1,12 @@
+{
+  "example_id": "ex-001",
+  "pattern_id": "P-light-sweep-guide",
+  "film_id": "sample_pulse_2026",
+  "shot_no": 2,
+  "shot_category": "hero",
+  "shot_size": "close",
+  "camera_move": ["push_in", "orbit_cw"],
+  "composition": "rule_of_thirds_right",
+  "emotion": "awe",
+  "transition_out": "match_cut"
+}

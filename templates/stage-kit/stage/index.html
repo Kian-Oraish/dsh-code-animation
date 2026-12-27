@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>星核跃迁 · 灵感破晓</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #070B14;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Display", "Hiragino Sans GB", sans-serif;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage-canvas"></canvas>
+  <script src="./stage-sdk.js"></script>
+  <script>
+    (function () {
+      const W = 1920
+      const H = 1080
+      // 音画同源唯一时间表常量：同时驱动光核物理动画、字卡显现与立体声配乐
+      const TIMING = {
+        duration: 12,
+        act1Start: 0,
+        act2Start: 4,
+        vacuumStart: 7.55,
+        vacuumEnd: 7.92,
+        climax: 7.95,
+        act3Start: 8,
+        cardTimes: [0.2, 4.1, 8.1],
+        pulseTimes: [1.0, 1.8, 2.6, 4.5, 5.2, 5.9, 6.6],
+      }
+      const DURATION = TIMING.duration
+      const canvas = document.getElementById('stage-canvas')
+      canvas.width = W
+      canvas.height = H
+      const ctx = canvas.getContext('2d')
+
+      const sdk = window.StageSDK
+      const rng = sdk.createRng('star-core-v2')
+      const cam = sdk.createCamera({ width: W, height: H, fov: 900 })
+
+      const ACTS = [
+        { id: 'act1', title: '微光苏醒', start: TIMING.act1Start, end: TIMING.act2Start, color: '#38BDF8' },
+        { id: 'act2', title: '引力编织', start: TIMING.act2Start, end: TIMING.act3Start, color: '#818CF8' },
+        { id: 'act3', title: '星核落版', start: TIMING.act3Start, end: TIMING.duration, color: '#F472B6' },
+      ]
+
+      // 同源立体声配乐（D Dorian 调式，48kHz 双声道 + 混响母带 + 抽真空蓄势释放）
+      const scale = sdk.music.scaleNotes('D3', 'dorian', 2)
+      const score = sdk.createScore({
+        duration: DURATION,
+        sampleRate: 48000,
+        seed: 'star-core-score-v2',
+        bpm: 112,
+        reverbMix: 0.32,
+        delayMix: 0.16,
+      })
+      score
+        .pad(TIMING.act1Start, 4.1, sdk.music.chordFreqs('D3', 'min9'), { gain: 0.24, attack: 0.65, release: 0.85, send: 0.55 })
+        .pad(TIMING.act2Start, 3.65, sdk.music.chordFreqs('G3', 'sus4'), { gain: 0.28, attack: 0.45, release: 0.55, send: 0.5 })
+        .pad(TIMING.act3Start, 4.0, sdk.music.chordFreqs('D3', 'maj9'), { gain: 0.3, attack: 0.28, release: 1.4, send: 0.58 })
+        .glass(TIMING.cardTimes[0], scale[4], { gain: 0.24, pan: -0.25, dur: 1.25 })
+        .glass(TIMING.cardTimes[1], scale[7], { gain: 0.26, pan: 0.22, dur: 1.3 })
+        .glass(TIMING.cardTimes[2], scale[9], { gain: 0.3, pan: 0, dur: 1.7 })
+        .riser(TIMING.act2Start + 1.8, TIMING.vacuumStart - (TIMING.act2Start + 1.8), 220, 2200, { gain: 0.26, pan: -0.3, panEnd: 0.3 })
+        .vacuum(TIMING.vacuumStart, TIMING.vacuumEnd, { depth: 0.94, fadeIn: 0.08, fadeOut: 0.04, shimmer: 0.01 })
+        .impact(TIMING.climax, { gain: 0.78, f0: 170, f1: 36, dur: 0.85, send: 0 })
+        .kick(TIMING.act3Start + 0.05, { gain: 0.52, send: 0 })
+      TIMING.pulseTimes.forEach((pt, idx) => {
+        const pan = ((idx % 2 === 0 ? -1 : 1) * (0.2 + (idx % 3) * 0.2))
+        score.pluck(pt, scale[(idx * 2) % scale.length], { gain: 0.22, pan, dur: 0.9, send: 0.4 })
+      })
+
+      const particles = []
+      for (let i = 0; i < 140; i += 1) {
+        const ring = i % 3
+        const angle = rng() * Math.PI * 2
+        const radius = 190 + ring * 145 + rng() * 90
+        particles.push({
+          angle,
+          radius,
+          speed: (ring === 1 ? -0.45 : 0.35) + (rng() - 0.5) * 0.25,
+          yOff: (rng() - 0.5) * 260,
+          size: 2.2 + rng() * 5.2,
+          hue: ring === 0 ? '#38BDF8' : (ring === 1 ? '#A5B4FC' : '#F472B6'),
+          phase: rng() * Math.PI * 2,
+          depthLayer: ring,
+        })
+      }
+
+      const camTrack = [
+        { t: 0, x: -90, y: 20, z: -260, yaw: -0.22, pitch: 0.08, zoom: 1.02 },
+        { t: 4, x: 0, y: -12, z: -40, yaw: 0.06, pitch: -0.02, zoom: 1.12 },
+        { t: 8, x: 55, y: 8, z: 120, yaw: 0.28, pitch: 0.05, zoom: 0.96 },
+        { t: 12, x: 0, y: 0, z: -180, yaw: 0, pitch: 0, zoom: 1.04 },
+      ]
+
+      function render(t) {
+        const c = sdk.evalKeyframes(camTrack, t)
+        const pNorm = t / DURATION
+
+        // 背景纵深渐变 + 柔光氛围
+        const bg = ctx.createRadialGradient(W * 0.5, H * 0.44, 60, W * 0.5, H * 0.5, W * 0.72)
+        if (t < 4) {
+          bg.addColorStop(0, '#102446')
+          bg.addColorStop(0.55, '#091224')
+          bg.addColorStop(1, '#050811')
+        } else if (t < 8) {
+          bg.addColorStop(0, '#1B1C4A')
+          bg.addColorStop(0.55, '#0D1029')
+          bg.addColorStop(1, '#060812')
+        } else {
+          bg.addColorStop(0, '#2B163C')
+          bg.addColorStop(0.55, '#120C24')
+          bg.addColorStop(1, '#060812')
+        }
+        ctx.fillStyle = bg
+        ctx.fillRect(0, 0, W, H)
+
+        // 透视远景网格线
+        ctx.save()
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.09)'
+        ctx.lineWidth = 1.5
+        for (let gz = -400; gz <= 800; gz += 200) {
+          const pL = cam.project(-1400, 290, gz, c)
+          const pR = cam.project(1400, 290, gz, c)
+          if (pL.visible && pR.visible) {
+            ctx.beginPath()
+            ctx.moveTo(pL.x, pL.y)
+            ctx.lineTo(pR.x, pR.y)
+            ctx.stroke()
+          }
+        }
+        for (let gx = -1200; gx <= 1200; gx += 300) {
+          const pN = cam.project(gx, 290, -250, c)
+          const pF = cam.project(gx, 290, 900, c)
+          if (pN.visible && pF.visible) {
+            ctx.beginPath()
+            ctx.moveTo(pN.x, pN.y)
+            ctx.lineTo(pF.x, pF.y)
+            ctx.stroke()
+          }
+        }
+        ctx.restore()
+
+        // 中心光核弹簧呼吸 + 抽真空微收束 + 高潮释放脉冲（与配乐共享 TIMING）
+        const introSpring = sdk.spring(t - 0.1, { stiffness: 120, damping: 14, from: 0.25, to: 1 })
+        const vacuumDip = (t >= TIMING.vacuumStart - 0.08 && t <= TIMING.vacuumEnd + 0.05)
+          ? Math.sin(sdk.clamp((t - (TIMING.vacuumStart - 0.08)) / (TIMING.vacuumEnd - TIMING.vacuumStart + 0.13), 0, 1) * Math.PI) * 0.22
+          : 0
+        const climaxPulse = Math.exp(-Math.pow((t - TIMING.climax) * 1.4, 2)) * 0.42
+        const corePos = cam.project(0, -18, 120, c)
+        const coreRadius = (86 * introSpring * (1 - vacuumDip) + climaxPulse * 52) * corePos.scale
+
+        // 轨道粒子按景深排序
+        const projected = particles.map((pt) => {
+          const gather = sdk.smoothstep(3.2, 8.2, t)
+          const spread = sdk.smoothstep(8.2, 11.4, t)
+          const rNow = pt.radius * (1 - 0.36 * gather + 0.22 * spread)
+          const ang = pt.angle + t * pt.speed
+          const wx = Math.cos(ang) * rNow
+          const wz = 120 + Math.sin(ang) * rNow
+          const wy = pt.yOff * (1 - 0.52 * gather) + Math.sin(t * 1.5 + pt.phase) * 24
+          const p = cam.project(wx, wy, wz, c)
+          return { pt, p }
+        }).filter((row) => row.p.visible)
+        projected.sort((a, b) => b.p.z - a.p.z)
+
+        // 绘制后景轨道线与粒子
+        ctx.save()
+        for (let i = 0; i < projected.length; i += 1) {
+          const { pt, p } = projected[i]
+          if (p.z < 120) continue
+          const alpha = sdk.clamp(0.28 + 0.55 * (p.scale / 1.4), 0.15, 0.85)
+          ctx.globalAlpha = alpha
+          ctx.fillStyle = pt.hue
+          ctx.beginPath()
+          ctx.arc(p.x, p.y, Math.max(1.2, pt.size * p.scale), 0, Math.PI * 2)
+          ctx.fill()
+        }
+        ctx.restore()
+
+        // 中心光核与外环
+        if (corePos.visible) {
+          const halo = ctx.createRadialGradient(corePos.x, corePos.y, coreRadius * 0.2, corePos.x, corePos.y, coreRadius * 3.1)
+          halo.addColorStop(0, 'rgba(56, 189, 248, 0.62)')
+          halo.addColorStop(0.42, 'rgba(129, 140, 248, 0.22)')
+          halo.addColorStop(1, 'rgba(5, 8, 17, 0)')
+          ctx.fillStyle = halo
+          ctx.beginPath()
+          ctx.arc(corePos.x, corePos.y, coreRadius * 3.1, 0, Math.PI * 2)
+          ctx.fill()
+
+          // 旋转几何光环
+          for (let rIdx = 0; rIdx < 2; rIdx += 1) {
+            ctx.save()
+            ctx.translate(corePos.x, corePos.y)
+            ctx.rotate((rIdx === 0 ? 1 : -1) * (t * 0.55 + rIdx * 0.8))
+            ctx.scale(1, rIdx === 0 ? 0.38 : 0.62)
+            ctx.strokeStyle = rIdx === 0 ? 'rgba(125, 211, 252, 0.68)' : 'rgba(244, 114, 182, 0.52)'
+            ctx.lineWidth = rIdx === 0 ? 3 : 2
+            ctx.beginPath()
+            ctx.arc(0, 0, coreRadius * (1.85 + rIdx * 0.45), 0, Math.PI * 2)
+            ctx.stroke()
+            ctx.restore()
+          }
+
+          // 核心球体
+          const sphere = ctx.createRadialGradient(
+            corePos.x - coreRadius * 0.28,
+            corePos.y - coreRadius * 0.32,
+            coreRadius * 0.1,
+            corePos.x,
+            corePos.y,
+            coreRadius,
+          )
+          sphere.addColorStop(0, '#FFFFFF')
+          sphere.addColorStop(0.35, '#7DD3FC')
+          sphere.addColorStop(0.75, '#6366F1')
+          sphere.addColorStop(1, '#312E81')
+          ctx.fillStyle = sphere
+          ctx.beginPath()
+          ctx.arc(corePos.x, corePos.y, Math.max(8, coreRadius), 0, Math.PI * 2)
+          ctx.fill()
+        }
+
+        // 前景轨道粒子
+        ctx.save()
+        for (let i = 0; i < projected.length; i += 1) {
+          const { pt, p } = projected[i]
+          if (p.z >= 120) continue
+          const alpha = sdk.clamp(0.4 + 0.5 * (p.scale / 1.5), 0.25, 0.95)
+          ctx.globalAlpha = alpha
+          ctx.fillStyle = pt.hue
+          ctx.beginPath()
+          ctx.arc(p.x, p.y, Math.max(1.5, pt.size * p.scale * 1.15), 0, Math.PI * 2)
+          ctx.fill()
+        }
+        ctx.restore()
+
+        // 三幕动力学字卡（高对比 >= 7:1，无遮挡）
+        const actTitles = [
+          { start: TIMING.cardTimes[0], end: TIMING.act2Start - 0.3, tag: 'ACT 01', title: '一束微光，唤醒想象', sub: '连续三维空间 · 实时弹性物理' },
+          { start: TIMING.cardTimes[1], end: TIMING.act3Start - 0.3, tag: 'ACT 02', title: '灵感汇聚，自有引力', sub: '每一帧都是纯时间函数精确显影' },
+          { start: TIMING.cardTimes[2], end: TIMING.duration - 0.1, tag: 'ACT 03', title: '灵感片场 · 所想即所映', sub: '拖动时间轴，自由定帧精修' },
+        ]
+        for (let i = 0; i < actTitles.length; i += 1) {
+          const card = actTitles[i]
+          if (t < card.start - 0.1 || t > card.end + 0.3) continue
+          const enter = sdk.spring(t - card.start, { stiffness: 200, damping: 20, from: 0, to: 1 })
+          const exit = 1 - sdk.smoothstep(card.end - 0.35, card.end + 0.15, t)
+          const alpha = sdk.clamp(enter * exit, 0, 1)
+          const ySlide = (1 - enter) * 44 - (1 - exit) * 20
+
+          ctx.save()
+          ctx.globalAlpha = alpha
+          ctx.textAlign = 'center'
+          ctx.fillStyle = ACTS[i].color
+          ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif'
+          ctx.fillText(card.tag, W * 0.5, H * 0.74 + ySlide)
+
+          ctx.fillStyle = '#F8FAFC'
+          ctx.shadowColor = 'rgba(0,0,0,0.45)'
+          ctx.shadowBlur = 24
+          ctx.font = '800 68px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif'
+          ctx.fillText(card.title, W * 0.5, H * 0.82 + ySlide)
+
+          ctx.shadowBlur = 0
+          ctx.fillStyle = 'rgba(226, 232, 240, 0.84)'
+          ctx.font = '500 28px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif'
+          ctx.fillText(card.sub, W * 0.5, H * 0.885 + ySlide)
+          ctx.restore()
+        }
+
+        // 顶部柔和进度光丝（极简电影感装饰）
+        ctx.save()
+        ctx.fillStyle = 'rgba(255,255,255,0.12)'
+        ctx.fillRect(140, 56, W - 280, 3)
+        ctx.fillStyle = t < 4 ? '#38BDF8' : (t < 8 ? '#818CF8' : '#F472B6')
+        ctx.fillRect(140, 56, (W - 280) * pNorm, 3)
+        ctx.restore()
+      }
+
+      sdk.mount({
+        title: '星核跃迁 · 灵感破晓',
+        duration: DURATION,
+        fps: 60,
+        width: W,
+        height: H,
+        acts: ACTS,
+        score: score,
+        autoplay: true,
+        render: render,
+      })
+    })()
+  </script>
+</body>
+</html>

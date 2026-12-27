@@ -1,0 +1,12 @@
+# awesome-dsh-plugin listing entry
+#
+# Usage: fork https://github.com/awesome-dsh-plugin/awesome-dsh-plugin,
+# create data/plugins/Kian-Oraish__dsh-code-animation.yml with this content,
+# then run `npm ci && node scripts/generate-readme.mjs` and open a PR.
+url: https://github.com/Kian-Oraish/dsh-code-animation
+name: Kian-Oraish/dsh-code-animation
+category: usage
+description:
+  en: 'Inspiration Studio for DeepSeek Harness (DSH 0.3.0+ / 0.4.x): multi-entry storyboard workflow (idea, outline, or script), session-free Idea Sparks and Vibe Motion style generator with a persistent favorites vault, deterministic window.__STAGE__ v2 contract, isomorphic procedural audio-visual score (StageSDK.createScore) with 48kHz WAV baking, H1-H9 honesty and fidelity loop with cognitive-bandwidth verification (stage-verify.mjs), per-project workspace isolation, and automated MP4 export.'
+  zh: '面向 DeepSeek Harness (DSH 0.3.0+ / 0.4.x) 的代码动画创作台（灵感片场）：支持想法、大纲、脚本三入口编剧与唯一名场面靶心引导，提供无会话污染的摇脑洞与 Vibe Motion 画风推演及跨工作区收藏夹，统一最小确定性舞台契约 window.__STAGE__ v2，内置音画同源程序化合成器（StageSDK.createScore）与 48kHz WAV 烘焙、H1-H9 兑现闭环与认知带宽核验（stage-verify.mjs）、独立项目沙盒隔离与自动 MP4 合成。'
+tarball: https://github.com/Kian-Oraish/dsh-code-animation/releases/latest/download/dsh-code-animation-2.0.0.tgz

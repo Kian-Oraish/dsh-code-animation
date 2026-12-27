@@ -1,0 +1,9 @@
+{
+  "exam_id": "EX-01",
+  "palette": ["#0B0C0E", "#3A3F47", "#67E8F9"],
+  "luma_curve": [0.14, 0.16, 0.21, 0.23, 0.18],
+  "motion_curve": [0.12, 0.65, 0.92, 0.45, 0.10],
+  "camera_move": ["push_in", "orbit_cw"],
+  "event_timings": [0.15, 1.90],
+  "centroid_xy": [0.68, 0.48]
+}

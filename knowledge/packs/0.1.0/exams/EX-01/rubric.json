@@ -1,0 +1,8 @@
+{
+  "palette_distance": { "weight": 15, "full_marks_below": 12 },
+  "luma_curve_corr": { "weight": 15, "full_marks_above": 0.85 },
+  "motion_curve_corr": { "weight": 20, "full_marks_above": 0.80 },
+  "camera_move_match": { "weight": 20 },
+  "event_timing_error_s": { "weight": 15, "full_marks_below": 0.10 },
+  "composition_centroid_dist": { "weight": 15, "full_marks_below": 0.06 }
+}

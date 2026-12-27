@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" role="img" aria-label="dsh-code-animation · 导演取景框、关键帧时间轴与星光">
+  <title>dsh-code-animation · 代码动画工坊（插件图标）</title>
+  <desc>圆角取景框代表三维摄像机与世界空间，中间播放三角代表逐帧动作，底部时间轴与琥珀关键帧节点代表运镜曲线，右上青色星光代表代码渲染成片。</desc>
+  <!-- dsh-code-animation | 代码动画工坊 | 专属代码动画视频制作区域 -->
+  <!-- DSH 插件 manifest 图标：36x36 透明底，由 package.json 顶层 icon 字段指向 -->
+  <g transform="scale(0.5625)"><rect x="10" y="15" width="44" height="34" rx="7" fill="none" stroke="#7AAAFF" stroke-width="4"/><path d="M26 22.5L40 30L26 37.5Z" fill="#B7C8FE"/><rect x="16" y="41" width="32" height="3.5" rx="1.75" fill="#5686FE"/><circle cx="34" cy="42.75" r="3.5" fill="#F7AD31"/><path d="M51.5 8.8L52.64 12.86L56.7 14L52.64 15.14L51.5 19.2L50.36 15.14L46.3 14L50.36 12.86Z" fill="#45D9E7"/></g>
+</svg>

@@ -1,0 +1,97 @@
+{
+  "name": "dsh-code-animation",
+  "version": "2.0.0",
+  "icon": "./icon.svg",
+  "description": "灵感片场（dsh-code-animation v2.0）：面向 DeepSeek Harness (DSH) 0.3.0+ 的多入口 AIGC 故事拆解、实时多帧时间线显影、音画同源合成与认知带宽核验代码动画创作台。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-model-selection",
+        "@deepseek-ai/dsh-api-workspace-controller",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.2-rc.3 <0.5.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-api-session-controller": ">=0.2.2-rc.3 <0.5.0",
+    "@deepseek-ai/dsh-api-workspace-controller": ">=0.2.2-rc.3 <0.5.0",
+    "@deepseek-ai/dsh-client-locale": ">=0.2.2-rc.3 <0.5.0",
+    "@deepseek-ai/dsh-client-ui-workspace": ">=0.2.2-rc.3 <0.5.0"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "code-animation",
+    "inspiration-studio",
+    "motion-graphics",
+    "webgl2",
+    "procedural-audio",
+    "cordis-plugin"
+  ],
+  "license": "MIT",
+  "author": "Kian-Oraish",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kian-Oraish/dsh-code-animation.git"
+  },
+  "homepage": "https://github.com/Kian-Oraish/dsh-code-animation#readme",
+  "bugs": {
+    "url": "https://github.com/Kian-Oraish/dsh-code-animation/issues"
+  },
+  "files": [
+    "icon.svg",
+    "assets/logo.svg",
+    "cordis.patch.yml",
+    "install.sh",
+    "lib",
+    "src",
+    "locale/*.json",
+    "knowledge",
+    "tools",
+    "templates",
+    "prompts",
+    "skills",
+    "docs",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:client": "node tools/build/bundle_client.mjs",
+    "check:client": "node tools/build/bundle_client.mjs --check",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
