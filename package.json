@@ -87,7 +87,8 @@
     "README.md",
     "README.en.md",
     "CHANGELOG.md",
-    "LICENSE"
+    "LICENSE",
+    "screenshots.json"
   ],
   "scripts": {
     "build:client": "node tools/build/bundle_client.mjs",

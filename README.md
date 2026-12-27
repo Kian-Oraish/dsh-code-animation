@@ -15,6 +15,39 @@
 
 ---
 
+## 视觉演示
+
+> 以下截图与动图均在隔离沙盒中使用**全量脱敏模拟数据**（`折光棱镜`、`demo-studio` 等示例项目）与插件真实界面/舞台内核实时渲染采集，不包含任何真实个人工作区或对话信息。
+
+<p align="center">
+  <img src="assets/screenshots/demo-studio-flow.gif" alt="灵感片场全流程演示动图" width="780">
+  <br>
+  <sub>全流程演示：暗色启动台（摇个脑洞 3 卡画廊） -> 故事画报大纲卡 -> 认知带宽分幕脚本 -> 放映厅实时热播与高对比分幕进度条</sub>
+</p>
+
+| 确定性舞台输出示例（`StageSDK` 实时渲染） | 放映厅 · 实时热播与 8 帧胶片带 |
+| :---: | :---: |
+| <img src="assets/screenshots/demo-stage-output.gif" alt="折光棱镜动态输出示例" width="420"> | <img src="assets/screenshots/v2-stage-theater.png" alt="放映厅与分幕进度条" width="420"> |
+| 12 秒纯时间函数 `f(t)` 确定性驱动的三棱镜色散动画（`window.__STAGE__ v2`） | 定格 `00:07.2` 高光名场面，底部高对比分幕进度条高亮 `全息色散` 与 8 帧胶片缩略图 |
+
+| 启动台 · 浅色主题（模型直选 + 画风收藏夹） | 启动台 · 深色主题（摇个脑洞参考画廊） |
+| :---: | :---: |
+| <img src="assets/screenshots/v2-launchpad-light.png" alt="启动台浅色主题与画风收藏夹" width="420"> | <img src="assets/screenshots/v2-launchpad-dark.png" alt="启动台深色主题与摇个脑洞" width="420"> |
+| 原生 DSH 浅色令牌，内置模型/思考强度选择、跨工作区画风收藏夹与 6 款动态微缩画风卡 | 零会话污染实时推演 3 张职责正交的创意种子参考卡，配参数化矢量构图示意 |
+
+| 1 理大纲 · 人类靶心与切口重构 | 2 磨脚本 · 因果句与认知带宽提醒 |
+| :---: | :---: |
+| <img src="assets/screenshots/v2-outline-deck.png" alt="大纲画报卡与备选切口" width="420"> | <img src="assets/screenshots/v2-script-board.png" alt="分幕脚本与认知带宽提示" width="420"> |
+| 突出 `全片核心重点`、`唯一高光名场面`、`贯穿视觉主角` 与可一键切换的双备选切口 | 呈现 `定型后出字`、`驻留时长`、`本幕唯一变化` 与字数/读字时长实时提醒 |
+
+<p align="center">
+  <img src="assets/screenshots/v2-portrait-split.png" alt="竖版等待态与任务树分栏布局" width="680">
+  <br>
+  <sub>竖版（9:16）等待态自适应：双主题潜空间弥散画布与 DSH 任务树自动切换为左右分栏解耦布局，告别窄画框截断</sub>
+</p>
+
+---
+
 ## 核心特性
 
 ### 1. 多入口编剧心流与人类靶心叙事

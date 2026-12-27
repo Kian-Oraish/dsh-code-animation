@@ -15,6 +15,39 @@
 
 ---
 
+## Visual Tour
+
+> All screenshots and GIFs below were rendered in an isolated sandbox using **100% synthetic demo data** (`Optical Prism`, `demo-studio`, etc.) directly from the plugin UI bundle and `StageSDK` engine, with zero personal workspace or conversation data.
+
+<p align="center">
+  <img src="assets/screenshots/demo-studio-flow.gif" alt="Inspiration Studio end-to-end flow demo" width="780">
+  <br>
+  <sub>End-to-end flow: Dark launchpad (3-card Idea Sparks gallery) -> Editorial Outline Deck -> Cognitive-bandwidth Script Board -> Live Stage Theater playback</sub>
+</p>
+
+| Deterministic Stage Output (`StageSDK` Live Render) | Stage Theater · Live Playback & 8-Frame Filmstrip |
+| :---: | :---: |
+| <img src="assets/screenshots/demo-stage-output.gif" alt="Optical prism animated output demo" width="420"> | <img src="assets/screenshots/v2-stage-theater.png" alt="Stage theater with cinema scrub track" width="420"> |
+| 12-second pure-function `f(t)` optical prism dispersion animation implementing `window.__STAGE__ v2` | Locked at `00:07.2` climax frame with high-contrast chapter scrub track, diamond climax marker, and 8 live thumbnails |
+
+| Launchpad · Light Theme (Model Picker & Vibe Vault) | Launchpad · Dark Theme (Idea Sparks Gallery) |
+| :---: | :---: |
+| <img src="assets/screenshots/v2-launchpad-light.png" alt="Launchpad light theme and saved vibe vault" width="420"> | <img src="assets/screenshots/v2-launchpad-dark.png" alt="Launchpad dark theme and idea sparks" width="420"> |
+| Native DSH light tokens with model/reasoning picker, cross-workspace Saved Vibe Vault, and 6 animated style cards | Session-free LLM spark cards with orthogonal topic seeds and miniature vector composition previews |
+
+| 1 Outline · Core Point & Switchable Angles | 2 Script · Causal Change & Reading Budget |
+| :---: | :---: |
+| <img src="assets/screenshots/v2-outline-deck.png" alt="Outline deck with core point and angles" width="420"> | <img src="assets/screenshots/v2-script-board.png" alt="Script board with cognitive bandwidth cues" width="420"> |
+| Highlights `corePoint`, single `peakMoment`, continuous `visualMotif`, and two switchable `altAngles` | Shows `after_settle` caption timing, hold duration badge, `stateChange`, and live reading-budget warnings |
+
+<p align="center">
+  <img src="assets/screenshots/v2-portrait-split.png" alt="Portrait waiting stage with split task tree" width="680">
+  <br>
+  <sub>Portrait (`9:16`) waiting state: dual-theme latent canvas automatically splits side-by-side with the DSH task tree to prevent narrow-frame clipping</sub>
+</p>
+
+---
+
 ## Core Capabilities
 
 ### 1. Multi-Entry Storyboard Workflow & Human-Focal Narrative
